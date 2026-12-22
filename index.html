@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>测一测｜你的灵魂是哪种小天气</title>
+<meta name="description" content="24道日常小题，1分钟测出你的灵魂小天气。原创角色「小天气团团」娱乐自测。">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --ink:#3d3654; --sub:#8a84a3; --card:#ffffff; --accent:#ff8a5c; --accent2:#ffb35c;
+    --radius:22px;
+  }
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    color:var(--ink);
+    background:linear-gradient(180deg,#ffe9d6 0%,#ffe3ec 42%,#e3ecff 100%);
+    min-height:100dvh;
+  }
+  .wrap{max-width:480px;margin:0 auto;padding:20px 18px 40px;position:relative}
+  .dots{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .dots i{position:absolute;border-radius:50%;opacity:.5}
+  .screen{display:none;position:relative;z-index:1}
+  .screen.on{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .badge{display:inline-block;background:#fff;color:var(--accent);font-weight:700;font-size:13px;
+    padding:6px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(255,138,92,.25);letter-spacing:1px}
+  h1{font-size:34px;line-height:1.25;margin:16px 0 10px;font-weight:900}
+  h1 .hl{color:var(--accent)}
+  .lead{color:#6d6789;font-size:15px;line-height:1.7}
+  .hero-card{background:var(--card);border-radius:var(--radius);padding:20px 14px 14px;margin:20px 0 16px;
+    box-shadow:0 14px 34px rgba(93,80,150,.14)}
+  .family{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .family figure{text-align:center}
+  .family svg{width:100%;height:auto;display:block}
+  .family figcaption{font-size:12px;color:var(--sub);margin-top:2px}
+  .meta{display:flex;gap:8px;justify-content:center;margin:14px 0 4px;flex-wrap:wrap}
+  .meta span{background:#fff7ef;color:#c96a3b;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
+  .btn{display:block;width:100%;border:none;cursor:pointer;font-family:inherit;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;
+    font-size:18px;font-weight:800;padding:16px;border-radius:999px;
+    box-shadow:0 10px 24px rgba(255,138,92,.4);letter-spacing:1px}
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:#fff;color:var(--ink);box-shadow:0 6px 18px rgba(93,80,150,.14);font-size:16px;padding:14px}
+  .fine{font-size:12px;color:var(--sub);text-align:center;line-height:1.7;margin-top:14px}
+  /* quiz */
+  .qtop{display:flex;align-items:center;gap:12px;margin:6px 0 18px}
+  .qcount{font-weight:800;font-size:15px;white-space:nowrap}
+  .bar{flex:1;height:10px;background:rgba(255,255,255,.75);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s ease}
+  .qcard{background:var(--card);border-radius:var(--radius);padding:26px 20px 20px;
+    box-shadow:0 14px 34px rgba(93,80,150,.14)}
+  .qtag{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:2px}
+  .qtext{font-size:21px;font-weight:800;line-height:1.5;margin:10px 0 20px}
+  .opt{display:block;width:100%;text-align:left;font-family:inherit;font-size:16px;color:var(--ink);
+    background:#faf8ff;border:2px solid #eee9fb;border-radius:16px;padding:15px 16px;margin-bottom:12px;cursor:pointer;line-height:1.5}
+  .opt:active,.opt.picked{border-color:var(--accent);background:#fff4ec}
+  .back{background:none;border:none;color:var(--sub);font-size:14px;font-family:inherit;cursor:pointer;padding:10px 4px}
+  /* result */
+  .rcard{background:var(--card);border-radius:26px;padding:26px 20px 20px;text-align:center;
+    box-shadow:0 16px 38px rgba(93,80,150,.16)}
+  .rpre{font-size:14px;color:var(--sub);letter-spacing:2px}
+  .rchar{width:190px;margin:6px auto 0}
+  .rchar svg{width:100%;height:auto;display:block}
+  .rname{font-size:32px;font-weight:900;margin-top:2px}
+  .rtagline{color:var(--accent);font-weight:700;font-size:16px;margin:6px 0 12px}
+  .tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+  .tags span{background:#fff4ec;color:#c96a3b;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px}
+  .rdesc{font-size:15px;line-height:1.8;color:#554e73;text-align:left}
+  .dims{margin:18px 0 4px;text-align:left}
+  .dim{margin-bottom:12px}
+  .dim .lab{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-bottom:5px}
+  .dim .lab b{color:var(--ink)}
+  .dim .track{height:10px;background:#f1edfb;border-radius:999px;overflow:hidden}
+  .dim .track i{display:block;height:100%;border-radius:999px}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .pair div{background:#faf8ff;border-radius:16px;padding:12px 8px}
+  .pair .k{font-size:12px;color:var(--sub)}
+  .pair .v{font-weight:800;font-size:16px;margin-top:3px}
+  .sharebox{background:#fffaf3;border:1.5px dashed #ffd9bd;border-radius:16px;padding:14px;margin-top:16px;
+    font-size:14px;line-height:1.7;color:#7a5a3d;text-align:left}
+  .actions{margin-top:18px;display:grid;gap:12px}
+  .toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);background:#3d3654;color:#fff;
+    padding:11px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:9;white-space:nowrap}
+  .toast.show{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="dots" id="dots"></div>
+
+  <!-- 首页 -->
+  <section class="screen on" id="scr-home">
+    <span class="badge">小天气团团 · 原创角色</span>
+    <h1>测一测<br>你的灵魂是<br><span class="hl">哪种小天气</span></h1>
+    <p class="lead">不问喜好、不考知识，只看你日常里那些下意识的小选择。24 道题，凭第一感觉选，看看你是哪一团小天气。</p>
+    <div class="hero-card">
+      <div class="family" id="family"></div>
+      <div class="meta"><span>24 道日常小题</span><span>约 1 分钟</span><span>8 种结果</span></div>
+    </div>
+    <button class="btn" id="btn-start">开始测试</button>
+    <p class="fine">本测试为娱乐自测，结果仅供开心参考，不是心理测评或性格诊断。<br>角色与题目均为原创，禁止倒卖商用。</p>
+  </section>
+
+  <!-- 答题 -->
+  <section class="screen" id="scr-quiz">
+    <div class="qtop">
+      <div class="qcount" id="qcount">1 / 24</div>
+      <div class="bar"><i id="qbar"></i></div>
+    </div>
+    <div class="qcard">
+      <div class="qtag" id="qtag">日常小选择</div>
+      <div class="qtext" id="qtext"></div>
+      <div id="opts"></div>
+    </div>
+    <button class="back" id="btn-back">← 上一题</button>
+  </section>
+
+  <!-- 结果 -->
+  <section class="screen" id="scr-result">
+    <div class="rcard">
+      <div class="rpre">你的灵魂小天气是</div>
+      <div class="rchar" id="rchar"></div>
+      <div class="rname" id="rname"></div>
+      <div class="rtagline" id="rtagline"></div>
+      <div class="tags" id="rtags"></div>
+      <p class="rdesc" id="rdesc"></p>
+      <div class="dims" id="rdims"></div>
+      <div class="pair">
+        <div><div class="k">最合拍的小天气</div><div class="v" id="rpair1"></div></div>
+        <div><div class="k">最互补的小天气</div><div class="v" id="rpair2"></div></div>
+      </div>
+      <div class="sharebox" id="rshare"></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="btn-poster">保存结果海报</button>
+      <button class="btn ghost" id="btn-copy">复制晒图配文</button>
+      <button class="btn ghost" id="btn-again">再测一次</button>
+    </div>
+    <p class="fine">娱乐自测，结果仅供开心参考，不是心理测评或性格诊断。<br>「小天气团团」角色与题目均为原创，禁止倒卖商用。</p>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ============ 原创角色：小天气团团（8 个） ============ */
+/* key 三位依次为 外放E/内敛I、温暖W/清凉C、快F/慢S */
+var CHARS = {
+  "EWF": {name:"晴橙团", kind:"sun",    body:"#ffd9a8", deep:"#ff9d5c", blush:"#ffb08a",
+    tagline:"自带晴天的气氛组组长",
+    tags:["热情外放","行动派","快乐传染源"],
+    desc:"你一出现，场子就自动升温。想到什么就去做，约人、组局、尝新都冲在前面，快乐来得快也分享得快。偶尔电量耗太猛，记得给自己留一个安静充电的晚上。",
+    share:"测出来我是「晴橙团」！自带晴天的气氛组组长，你是哪种小天气？",
+    pair:["霞橘团","夜月团"]},
+  "EWS": {name:"霞橘团", kind:"sunset", body:"#ffc4b2", deep:"#ff8f7a", blush:"#ffa08f",
+    tagline:"把日子过成晚霞的人",
+    tags:["温柔外放","享受当下","治愈系"],
+    desc:"你喜欢热闹，但不赶时间。聚会、美食、落日、老朋友，你总能把普通一天过出仪式感。你的温暖不吵不闹，像晚霞一样，慢慢把周围都染成橘子色。",
+    share:"测出来我是「霞橘团」，把日子过成晚霞的人。你的灵魂是哪种小天气？",
+    pair:["晴橙团","雪绒团"]},
+  "ECF": {name:"雷跳跳", kind:"storm",  body:"#cfc4f5", deep:"#8f7ae0", blush:"#b7a6ee",
+    tagline:"说干就干的闪电侠",
+    tags:["爽快利落","脑子转得快","不拖泥带水"],
+    desc:"你的节奏像夏天的雷阵雨：来得快、劲儿足、说走就走。做决定不纠结，吐槽一针见血，朋友有事你第一个到。偶尔收一收电量，别把亲近的人也电到。",
+    share:"我是「雷跳跳」！说干就干的闪电侠，来测测你是哪种小天气。",
+    pair:["海风团","暖雾团"]},
+  "ECS": {name:"海风团", kind:"wind",   body:"#b8dcf5", deep:"#5ea8dd", blush:"#93c8ee",
+    tagline:"松弛感拉满的海边风",
+    tags:["随和好相处","不内耗","人间清醒"],
+    desc:"你和谁都能聊两句，但从不把自己绑太紧。事情来了慢慢处理，情绪来了吹吹就散。你的松弛不是摆烂，是心里有数，所以不慌。",
+    share:"测出来我是「海风团」，松弛感拉满。你的灵魂小天气是什么？",
+    pair:["雷跳跳","春芽团"]},
+  "IWF": {name:"春芽团", kind:"sprout", body:"#c2ecd2", deep:"#5cb98a", blush:"#93d8ae",
+    tagline:"安安静静长大的小春天",
+    tags:["内秀","上进心强","越熟越可爱"],
+    desc:"你不爱抢话，但一直在默默生长。新技能、新目标、新生活，你都愿意悄悄努力一把。熟了之后朋友才发现：原来你这么有趣、这么靠谱。",
+    share:"我是「春芽团」，安安静静长大的小春天。你是哪种小天气？",
+    pair:["暖雾团","海风团"]},
+  "IWS": {name:"暖雾团", kind:"fog",    body:"#f3e2c7", deep:"#d9a86c", blush:"#eac493",
+    tagline:"被窝一样的安全感",
+    tags:["温柔细腻","慢热","超级体贴"],
+    desc:"你的世界不大，但很暖。热饮、毛毯、老歌、信任的人，就是你的满分一天。你不擅长热闹场面，却是朋友难过时最想找的那个人。",
+    share:"测出来我是「暖雾团」，被窝一样的安全感。来看看你是哪种小天气。",
+    pair:["春芽团","雷跳跳"]},
+  "ICF": {name:"雪绒团", kind:"snow",   body:"#e6f0fb", deep:"#8fb6dd", blush:"#bcd6f2",
+    tagline:"安静但行动超利落",
+    tags:["独立","执行力强","冷静清醒"],
+    desc:"你话不多，但做事极快极稳。别人还在纠结，你已经把事情办完了。你的清凉感不是冷漠，是边界感清楚、能量都用在刀刃上。",
+    share:"我是「雪绒团」，安静但行动超利落。你的灵魂是哪种小天气？",
+    pair:["夜月团","霞橘团"]},
+  "ICS": {name:"夜月团", kind:"moon",   body:"#b9bde8", deep:"#6f74c4", blush:"#9aa0dd",
+    tagline:"夜里最清醒的观察家",
+    tags:["慢热深邃","想象力丰富","独处充电"],
+    desc:"你白天省电，夜里发光。独处不是孤单，是你的充电方式；想得比说得多，观察比表达多。懂你的人会发现，你的内心世界比星空还热闹。",
+    share:"测出来我是「夜月团」，夜里最清醒的观察家。你是哪种小天气？",
+    pair:["雪绒团","晴橙团"]}
+};
+var ORDER = ["EWF","EWS","ECF","ECS","IWF","IWS","ICF","ICS"];
+
+/* ============ 题目：24 题，三轴各 8 题 ============ */
+/* axis: E 外放+/内敛-，W 温暖+/清凉-，F 快+/慢-；选项分 +2/±1(中间项微调,平衡分布)/-2 */
+var QUESTIONS = [
+ {axis:"E",tag:"周末安排",q:"周五晚上突然空出来，你更想？",opts:[["约朋友去逛新开的夜市",2],["在家和家人或室友看电影",1],["关灯躺平，谁也别找我",-2]]},
+ {axis:"W",tag:"饮品选择",q:"天冷的时候，你的第一杯是？",opts:[["冰美式或冰汽水，越冰越醒神",-2],["热可可或姜茶，捧着暖手",2],["常温果茶，不冷不热刚刚好",1]]},
+ {axis:"F",tag:"起床现场",q:"闹钟响了，你通常？",opts:[["立刻弹起来开始一天",2],["再赖十分钟，就十分钟",-2],["提前醒了，慢慢收拾不慌张",1]]},
+ {axis:"E",tag:"群聊日常",q:"群聊突然冷场了，你会？",opts:[["默默窥屏，等别人先开口",-2],["甩个表情包把场子热起来",2],["看情况接一句，不抢戏",-1]]},
+ {axis:"W",tag:"房间氛围",q:"你理想的房间氛围是？",opts:[["暖黄灯光，毛毯和抱枕堆满",2],["冷白光，东西越少越舒服",-2],["自然光，再摆两盆绿植",-1]]},
+ {axis:"F",tag:"做事风格",q:"接到一件新事情，你更像？",opts:[["先干了再说，边做边改",2],["想清楚全部细节再动手",-2],["列个清单，按节奏推进",-1]]},
+ {axis:"E",tag:"旅行偏好",q:"出去玩，你的攻略偏好是？",opts:[["找个小镇慢慢晃，避开人潮",-2],["热门景点全打卡，热闹才好玩",2],["热闹和清静各安排一半",1]]},
+ {axis:"W",tag:"安慰朋友",q:"朋友难过时，你更擅长？",opts:[["陪他吃点好吃的，边吃边聊",1],["抱抱他，说没事的我在呢",2],["帮他分析问题到底出在哪",-2]]},
+ {axis:"F",tag:"购物现场",q:"刷到一件很想买的东西，你会？",opts:[["立刻下单，早买早享受",2],["放购物车冷静三天再说",-2],["比价一圈，确认划算再买",1]]},
+ {axis:"E",tag:"生日惊喜",q:"给朋友过生日，你的风格是？",opts:[["当众搞个小惊喜，仪式感拉满",2],["写张卡片，私下悄悄给他",-2],["请他吃一顿好吃的就够了",-1]]},
+ {axis:"W",tag:"歌单气质",q:"你的常听歌单更像？",opts:[["电子、说唱或摇滚，越嗨越好",-2],["治愈民谣和情歌，听着安心",2],["轻音乐和白噪音，当背景音",-1]]},
+ {axis:"F",tag:"走路速度",q:"和朋友一起走路，你经常？",opts:[["走着走着就超过前面的人",2],["慢悠悠看风景，不赶时间",-2],["跟着同伴的速度走",-1]]},
+ {axis:"E",tag:"新环境",q:"到了一个新环境的第一天，你会？",opts:[["先观察两天，摸清情况再说",-2],["主动和周围的人搭话",2],["和看起来好聊的人先聊起来",1]]},
+ {axis:"W",tag:"冬日穿搭",q:"冬天出门，你更爱穿？",opts:[["奶油色毛绒绒，整个人软乎乎",2],["黑白灰利落款，干净清爽",-2],["基础款加一个亮色点缀",1]]},
+ {axis:"F",tag:"回消息",q:"你的回消息习惯是？",opts:[["看到就回，不留小红点",2],["攒一攒，找个时间统一回",-2],["重要的秒回，闲聊随缘",1]]},
+ {axis:"E",tag:"社交动态",q:"你的朋友圈或小红书是？",opts:[["经常发日常，碎碎念很多",2],["基本只看不发",-2],["几个月发一次精选内容",-1]]},
+ {axis:"W",tag:"被夸奖时",q:"突然被夸奖，你的第一反应？",opts:[["开心到想分享给所有人",2],["表面淡定，心里默默记下",-2],["赶紧把夸奖还回去",-1]]},
+ {axis:"F",tag:"周末计划",q:"你的周末通常是？",opts:[["睡到自然醒，再决定干什么",-2],["排满活动才觉得充实",2],["一件正事，加大段放空时间",-1]]},
+ {axis:"E",tag:"情绪出口",q:"心情不好的时候，你更想？",opts:[["找朋友倾诉吐槽一通",2],["自己散散步，慢慢消化",-2],["听歌，或者把想法写下来",1]]},
+ {axis:"W",tag:"理想的家",q:"你理想中的家是？",opts:[["空无一物，打扫起来超轻松",-2],["充满生活气息的小物件",2],["有个舒服的阅读角就够了",1]]},
+ {axis:"F",tag:"学新东西",q:"学一样新东西，你更喜欢？",opts:[["直接上手试，错了再改",2],["先看教程，把基础打牢",-2],["跟着朋友一起学，互相带",1]]},
+ {axis:"E",tag:"聚会电量",q:"聚会进行到一半，你的状态是？",opts:[["越聊越嗨，根本不想走",2],["电量差不多，该撤了",-2],["找个角落和一两个人深聊",-1]]},
+ {axis:"W",tag:"对陌生人",q:"面对陌生人，你通常？",opts:[["很容易就聊起来",2],["保持礼貌的距离感",-2],["看眼缘，合拍才多聊",-1]]},
+ {axis:"F",tag:"排队等奶茶",q:"想喝的奶茶要排长队，你会？",opts:[["换一家不用等的，时间宝贵",2],["排就排吧，刷刷手机等",-2],["先点单，去逛一圈再回来拿",-1]]}
+];
+
+/* ============ 原创 SVG 角色绘制 ============ */
+function charSVG(c, size){
+  var acc = "";
+  if(c.kind==="sun") acc = '<g stroke="'+c.deep+'" stroke-width="5" stroke-linecap="round">'
+    +'<line x1="100" y1="6" x2="100" y2="22"/><line x1="42" y1="26" x2="54" y2="38"/><line x1="158" y1="26" x2="146" y2="38"/>'
+    +'<line x1="22" y1="72" x2="38" y2="72"/><line x1="178" y1="72" x2="162" y2="72"/></g>'
+    +'<circle cx="100" cy="34" r="13" fill="#ffc65c"/>';
+  if(c.kind==="sunset") acc = '<circle cx="148" cy="42" r="17" fill="#ffb35c"/>'
+    +'<path d="M28 58 q10-8 20 0 M40 46 q8-6 16 0" stroke="'+c.deep+'" stroke-width="4" fill="none" stroke-linecap="round"/>';
+  if(c.kind==="storm") acc = '<polygon points="104,118 84,152 99,152 90,178 122,142 106,142 118,118" fill="#ffd94d" stroke="#f0b93c" stroke-width="3" stroke-linejoin="round"/>';
+  if(c.kind==="wind") acc = '<path d="M18 128 q26-14 44 0 q14 10 2 18 q-10 6-16-3 M150 44 q22-10 34 2" stroke="'+c.deep+'" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  if(c.kind==="sprout") acc = '<path d="M100 40 q0-16 4-24" stroke="'+c.deep+'" stroke-width="5" fill="none" stroke-linecap="round"/>'
+    +'<path d="M104 18 q16-12 26-4 q-4 14-20 14 q-6 0-6-10z" fill="#7ed6a5"/>'
+    +'<path d="M96 22 q-14-12-24-6 q3 13 18 14 q6 0 6-8z" fill="#a5e6c2"/>'
+    +'<g stroke="#7ec3e8" stroke-width="5" stroke-linecap="round"><line x1="58" y1="140" x2="52" y2="156"/><line x1="100" y1="146" x2="94" y2="162"/><line x1="142" y1="140" x2="136" y2="156"/></g>';
+  if(c.kind==="fog") acc = '<g stroke="'+c.deep+'" stroke-width="5" stroke-linecap="round" opacity=".65">'
+    +'<line x1="34" y1="142" x2="88" y2="142"/><line x1="112" y1="156" x2="168" y2="156"/><line x1="48" y1="168" x2="120" y2="168"/></g>';
+  if(c.kind==="snow") acc = '<g stroke="'+c.deep+'" stroke-width="4" stroke-linecap="round">'
+    + snowflake(36,44)+snowflake(164,38)+snowflake(150,150)+'</g>';
+  if(c.kind==="moon") acc = '<path d="M158 22 a20 20 0 1 0 12 34 a16 16 0 1 1-12-34z" fill="#ffe28a"/>'
+    +'<g fill="#ffe28a">'+star(34,36,7)+star(52,64,5)+star(164,96,5)+'</g>';
+  function snowflake(x,y){return '<g transform="translate('+x+','+y+')"><line x1="-9" y1="0" x2="9" y2="0"/><line x1="0" y1="-9" x2="0" y2="9"/><line x1="-6" y1="-6" x2="6" y2="6"/><line x1="6" y1="-6" x2="-6" y2="6"/></g>';}
+  function star(x,y,r){return '<polygon points="'+x+','+(y-r)+' '+(x+r*0.3)+','+(y-r*0.3)+' '+(x+r)+','+y+' '+(x+r*0.3)+','+(y+r*0.3)+' '+x+','+(y+r)+' '+(x-r*0.3)+','+(y+r*0.3)+' '+(x-r)+','+y+' '+(x-r*0.3)+','+(y-r*0.3)+'"/>';}
+  var eyes, mouth;
+  if(c.kind==="moon"||c.kind==="fog"){ /* 闭眼弯弯 */
+    eyes = '<path d="M64 96 q8-8 16 0 M120 96 q8-8 16 0" stroke="#3d3654" stroke-width="5" fill="none" stroke-linecap="round"/>';
+    mouth = '<path d="M92 112 q8 6 16 0" stroke="#3d3654" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  } else if(c.kind==="storm"){
+    eyes = '<circle cx="72" cy="94" r="6" fill="#3d3654"/><circle cx="128" cy="94" r="6" fill="#3d3654"/>';
+    mouth = '<path d="M88 110 q12 10 24 0" stroke="#3d3654" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  } else {
+    eyes = '<circle cx="72" cy="94" r="6" fill="#3d3654"/><circle cx="128" cy="94" r="6" fill="#3d3654"/>'
+         + '<circle cx="74" cy="92" r="2" fill="#fff"/><circle cx="130" cy="92" r="2" fill="#fff"/>';
+    mouth = '<path d="M90 110 q10 8 20 0" stroke="#3d3654" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  }
+  return '<svg viewBox="0 0 200 190" width="'+(size||200)+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+c.name+'">'
+    + acc
+    + '<path d="M52 138 a30 30 0 0 1-6-59 a38 38 0 0 1 34-34 a42 42 0 0 1 42-6 a36 36 0 0 1 30 30 a30 30 0 0 1-4 69 z" fill="'+c.body+'"/>'
+    + '<ellipse cx="56" cy="112" rx="11" ry="7" fill="'+c.blush+'" opacity=".8"/>'
+    + '<ellipse cx="144" cy="112" rx="11" ry="7" fill="'+c.blush+'" opacity=".8"/>'
+    + eyes + mouth + '</svg>';
+}
+
+/* ============ 页面逻辑 ============ */
+var $ = function(id){return document.getElementById(id);};
+var answers = new Array(QUESTIONS.length).fill(null);
+var cur = 0, lastResult = null;
+
+/* 背景小圆点 */
+(function(){
+  var colors=["#ffb35c","#ff9db1","#9ec9f5","#a5e6c2","#cfc4f5"], html="";
+  for(var i=0;i<26;i++){
+    var s=4+Math.random()*8;
+    html+='<i style="left:'+(Math.random()*100)+'%;top:'+(Math.random()*100)+'%;width:'+s+'px;height:'+s+'px;background:'+colors[i%5]+'"></i>';
+  }
+  $("dots").innerHTML=html;
+})();
+
+/* 首页全家福 */
+$("family").innerHTML = ORDER.map(function(k){
+  var c=CHARS[k];
+  return '<figure>'+charSVG(c,90)+'<figcaption>'+c.name+'</figcaption></figure>';
+}).join("");
+
+function show(id){
+  ["scr-home","scr-quiz","scr-result"].forEach(function(s){$(s).classList.toggle("on",s===id);});
+  window.scrollTo(0,0);
+}
+function renderQ(){
+  var q=QUESTIONS[cur];
+  $("qcount").textContent=(cur+1)+" / "+QUESTIONS.length;
+  $("qbar").style.width=(cur/QUESTIONS.length*100)+"%";
+  $("qtag").textContent=q.tag;
+  $("qtext").textContent=q.q;
+  $("btn-back").style.visibility = cur===0 ? "hidden" : "visible";
+  $("opts").innerHTML=q.opts.map(function(o,i){
+    return '<button class="opt'+(answers[cur]===i?" picked":"")+'" data-i="'+i+'">'+o[0]+'</button>';
+  }).join("");
+  Array.prototype.forEach.call($("opts").children,function(btn){
+    btn.addEventListener("click",function(){
+      answers[cur]=parseInt(btn.getAttribute("data-i"),10);
+      btn.classList.add("picked");
+      setTimeout(function(){
+        if(cur<QUESTIONS.length-1){cur++;renderQ();}
+        else finish();
+      },180);
+    });
+  });
+}
+function computeScores(ans){
+  var s={E:0,W:0,F:0};
+  QUESTIONS.forEach(function(q,i){
+    if(ans[i]!==null && ans[i]!==undefined) s[q.axis]+=q.opts[ans[i]][1];
+  });
+  return s;
+}
+function resultKey(s,ans){
+  /* 平局(0分)时用答题 pattern 哈希打破，保证 8 种结果分布均匀 */
+  function sign(axis,pos,neg){
+    if(s[axis]>0) return pos;
+    if(s[axis]<0) return neg;
+    var h=axis.charCodeAt(0);
+    QUESTIONS.forEach(function(q,i){
+      if(q.axis!==axis||ans[i]===null||ans[i]===undefined) return;
+      h+=ans[i]*(i+1);
+    });
+    return h%2===0?pos:neg;
+  }
+  return sign("E","E","I")+sign("W","W","C")+sign("F","F","S");
+}
+function pct(v){ /* 每轴 8 题，范围 -16..16 */
+  return Math.round((v+16)/32*100);
+}
+function finish(){
+  var s=computeScores(answers), key=resultKey(s,answers), c=CHARS[key];
+  lastResult={key:key,scores:s,char:c};
+  $("rchar").innerHTML=charSVG(c,190);
+  $("rname").textContent=c.name;
+  $("rtagline").textContent=c.tagline;
+  $("rtags").innerHTML=c.tags.map(function(t){return "<span>"+t+"</span>";}).join("");
+  $("rdesc").textContent=c.desc;
+  var dims=[
+    ["外放指数","内敛",pct(s.E),"#ff8a5c"],
+    ["温暖指数","清凉",pct(s.W),"#ff9db1"],
+    ["节奏指数","慢节奏",pct(s.F),"#5ea8dd"]
+  ];
+  $("rdims").innerHTML=dims.map(function(d){
+    return '<div class="dim"><div class="lab"><span>'+d[1]+'</span><b>'+d[0]+' '+d[2]+'</b><span>'+d[0].slice(0,2)+'</span></div>'
+      +'<div class="track"><i style="width:'+d[2]+'%;background:'+d[3]+'"></i></div></div>';
+  }).join("");
+  $("rpair1").textContent=c.pair[0];
+  $("rpair2").textContent=c.pair[1];
+  $("rshare").textContent="晒图配文："+c.share;
+  show("scr-result");
+}
+function toast(msg){
+  var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  setTimeout(function(){t.classList.remove("show");},2200);
+}
+
+$("btn-start").addEventListener("click",function(){cur=0;renderQ();show("scr-quiz");});
+$("btn-back").addEventListener("click",function(){if(cur>0){cur--;renderQ();}});
+$("btn-again").addEventListener("click",function(){
+  answers=new Array(QUESTIONS.length).fill(null);cur=0;show("scr-home");
+});
+$("btn-copy").addEventListener("click",function(){
+  if(!lastResult) return;
+  var text=lastResult.char.share;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast("配文已复制");},function(){toast("复制失败，请长按配文手动复制");});
+  } else toast("请长按配文手动复制");
+});
+
+/* ============ 结果海报（canvas 导出 PNG） ============ */
+function drawCloud(ctx,x,y,w,body){
+  ctx.fillStyle=body;
+  ctx.beginPath();
+  ctx.arc(x-w*0.28,y,w*0.24,0,Math.PI*2);
+  ctx.arc(x-w*0.05,y-w*0.16,w*0.30,0,Math.PI*2);
+  ctx.arc(x+w*0.24,y-w*0.05,w*0.26,0,Math.PI*2);
+  ctx.arc(x+w*0.30,y+w*0.08,w*0.20,0,Math.PI*2);
+  ctx.rect(x-w*0.42,y,w*0.84,w*0.20);
+  ctx.fill();
+}
+function makePoster(){
+  if(!lastResult) return;
+  var c=lastResult.char, s=lastResult.scores;
+  var W=1080,H=1440,cv=document.createElement("canvas");
+  cv.width=W;cv.height=H;
+  var ctx=cv.getContext("2d");
+  var g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,"#ffe9d6");g.addColorStop(.45,"#ffe3ec");g.addColorStop(1,"#e3ecff");
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  var colors=["#ffb35c","#ff9db1","#9ec9f5","#a5e6c2","#cfc4f5"];
+  for(var i=0;i<60;i++){
+    ctx.fillStyle=colors[i%5];ctx.globalAlpha=.45;
+    ctx.beginPath();ctx.arc(Math.random()*W,Math.random()*H,5+Math.random()*10,0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  ctx.fillStyle="#ffffff";
+  roundRect(ctx,70,90,W-140,H-220,48);ctx.fill();
+  ctx.textAlign="center";ctx.fillStyle="#8a84a3";
+  ctx.font="600 40px sans-serif";
+  ctx.fillText("我的灵魂小天气是",W/2,210);
+  drawCloud(ctx,W/2,470,460,c.body);
+  /* 脸 */
+  ctx.fillStyle="#3d3654";
+  ctx.beginPath();ctx.arc(W/2-78,455,13,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(W/2+78,455,13,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle="#3d3654";ctx.lineWidth=10;ctx.lineCap="round";
+  ctx.beginPath();ctx.arc(W/2,478,34,0.15*Math.PI,0.85*Math.PI);ctx.stroke();
+  ctx.fillStyle=c.blush;ctx.globalAlpha=.85;
+  ctx.beginPath();ctx.ellipse(W/2-140,492,30,18,0,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.ellipse(W/2+140,492,30,18,0,0,Math.PI*2);ctx.fill();
+  ctx.globalAlpha=1;
+  ctx.fillStyle="#3d3654";ctx.font="900 96px sans-serif";
+  ctx.fillText(c.name,W/2,700);
+  ctx.fillStyle="#ff8a5c";ctx.font="700 46px sans-serif";
+  ctx.fillText(c.tagline,W/2,772);
+  ctx.font="600 38px sans-serif";ctx.fillStyle="#c96a3b";
+  ctx.fillText(c.tags.join("  ·  "),W/2,848);
+  var dims=[["外放指数",pct(s.E),"#ff8a5c"],["温暖指数",pct(s.W),"#ff9db1"],["节奏指数",pct(s.F),"#5ea8dd"]];
+  dims.forEach(function(d,i){
+    var y=940+i*92;
+    ctx.textAlign="left";ctx.fillStyle="#554e73";ctx.font="600 36px sans-serif";
+    ctx.fillText(d[0],150,y+12);
+    ctx.fillStyle="#f1edfb";roundRect(ctx,150,y+30,W-300,24,12);ctx.fill();
+    ctx.fillStyle=d[2];roundRect(ctx,150,y+30,(W-300)*d[1]/100,24,12);ctx.fill();
+    ctx.textAlign="right";ctx.fillStyle="#3d3654";ctx.font="800 38px sans-serif";
+    ctx.fillText(String(d[1]),W-150,y+12);
+  });
+  ctx.textAlign="center";ctx.fillStyle="#8a84a3";ctx.font="34px sans-serif";
+  ctx.fillText("小天气团团 · 娱乐自测",W/2,H-72);
+  function roundRect(ctx,x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+  }
+  var a=document.createElement("a");
+  a.download="小天气团团-"+c.name+".png";
+  a.href=cv.toDataURL("image/png");
+  document.body.appendChild(a);a.click();a.remove();
+  toast("海报已生成，请在下载里查看");
+}
+$("btn-poster").addEventListener("click",makePoster);
+
+/* 预览参数（截图验证用，不影响正常使用）：?screen=quiz&q=5 / ?screen=result&type=EWF */
+(function(){
+  var p=new URLSearchParams(location.search);
+  if(p.get("screen")==="quiz"){
+    cur=Math.min(Math.max(parseInt(p.get("q")||"0",10)||0,0),QUESTIONS.length-1);
+    renderQ();show("scr-quiz");
+  } else if(p.get("screen")==="result"){
+    var t=p.get("type");
+    if(CHARS[t]){
+      answers=QUESTIONS.map(function(q){
+        var want=(q.axis==="E"?(t[0]==="E"?2:-2):q.axis==="W"?(t[1]==="W"?2:-2):(t[2]==="F"?2:-2));
+        for(var i=0;i<q.opts.length;i++) if(q.opts[i][1]===want) return i;
+        return 0;
+      });
+      finish();
+    }
+  }
+})();
+</script>
+</body>
+</html>
